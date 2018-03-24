@@ -29,7 +29,7 @@ En esta tarjeta está instalado el Microcontrolador de *freescale* MC9S08QE128CL
 
 
 - **Sensores**
-    - Sensor de proximidad. Sharp GP2Y0A21YK [DataSheet][https://www.sparkfun.com/datasheets/Components/GP2Y0A21YK.pdf]
+    - Sensor de proximidad. Sharp GP2Y0A21YK [DataSheet][Sharp]
     
     Utilizado para determinar la distancia entre la muestra y el detector, su salida es analógica.
     
@@ -57,10 +57,11 @@ En esta tarjeta está instalado el Microcontrolador de *freescale* MC9S08QE128CL
     
     Cuando no hay obstáculo entre el láser y el fototransistor se registran 200mV, al interponer un objeto se registran 5V. 
 
-[Sharp]:
     - Láser con Fototransistor
 Se utilizarán dos motores paso a paso unipolares. Uno acoplado a la noria donde se encuentral las láminas de Al y Pb para hacerla girar y cambiar de lámina, otro acoplado a un riel que permitirá aumentar o disminuir la distancia detector muestra. Para controlar los motores es necesario utilizar un integrado que contenga por lo menos 4 darlington en su interior, uno por cada bobina de los motores, como es el caso de [ULN2064](ULN2064) o [ULN2003AN][ULN2003AN] y hacerles llegar desde el DemoQE128 las señales de giro. 
 
 [ULN2064]:http://www.st.com/content/ccc/resource/technical/document/datasheet/07/e7/0f/b6/ef/2d/41/88/CD00000177.pdf/files/CD00000177.pdf/jcr:content/translations/en.CD00000177.pdf
 
 [ULN2003AN]:http://www.ti.com/lit/ds/symlink/uln2003a.pdf
+
+[Sharp]:https://www.sparkfun.com/datasheets/Components/GP2Y0A21YK.pdf
