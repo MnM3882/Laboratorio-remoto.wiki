@@ -91,13 +91,15 @@ Este es un sensor electromecánico, en lo que se cierra el circuito (llegó al t
 
 Es preciso acotar que fue necesario utilizar en ambos circuitos el divisor de voltaje para limitar la entrada al microcontrolador a 3V.
 
- - Motores paso a paso unipolares
+### Motores paso a paso unipolares
 
    Se utilizan dos motores paso a paso unipolares. Uno acoplado a la noria donde se encuentran las láminas de Al y Pb para hacerla girar y cambiar de obstáculo y otro acoplado a un riel que permite aumentar o disminuir la distancia detector muestra. Para controlar los motores es necesario utilizar un integrado que contenga por lo menos 4 darlington en su interior, uno por cada bobina de los motores, como es el caso de [ULN2064](ULN2064) o [ULN2003AN][ULN2003AN] y hacerles llegar desde el DemoQE128 las señales de giro que energizan las bases de los darlington y perminen el paso de corriente por las bobinas de cada motor.
 
 ![stepper_motor](https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/unipolar1.png)
 
    Cada motor tiene en su interior cuatro bobinas, como se muestra en la figura anterio. Del motor salen 6 cables, cuatro son los extremos de las bobinas y dos son los llamados "comunes" que son la toma central de cada bobina. Los comunes son conectados a Vcc, 5V en este caso, y los extremos de las bobinas son conectados al colector de cada arreglo de Darlington, tal como se muestra en la imagen que continua.
+
+En la siguiente imagen que especifican los puertos del DEMOQE utilizados y de donde proviene la señal. 
 
 ![stepper_motor_driver](https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/stepper_motor_driver.jpg)
  
