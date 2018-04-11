@@ -29,19 +29,21 @@ En esta tarjeta está instalado el Microcontrolador de *freescale* MC9S08QE128CL
 
 
 ### Sensores
- - Sensor de proximidad. Sharp GP2Y0A21YK [DataSheet][Sharp]
+ - _Sensor de proximidad. Sharp GP2Y0A21YK [DataSheet][Sharp]_
     
-   Utilizado para determinar la distancia entre la muestra y el detector, su salida es analógica. A continuación se muestra la curva característica del sensor:
+   Utilizado para determinar la distancia entre la muestra y el detector, su salida es analógica. A continuación se muestra la curva característica del sensor a partir de 9cm de separación entre el sensor y un trozo de papel blanco solidario al detector:
+
+![Sharp](https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/sharp-VvsD.png)
 
    Para poder enviar esta señal al microcontrolador, fue necesario acondicionar la señal para proteger a la tarjeta y evitar efecto de carga entre el sensor y el micro. Para disminuir el efecto de carga se utilizó un OPAM ([LM324][LM324]) en configuración de Buffer y a su salida un divisor de voltaje con relación 3/5 para así limitar el voltaje de entrada al microcontrolador a máximo 3V. En la siguiente imagen se muestra el esquemático del circuito utilizado.
 
 ![Esquematico_Sharp](https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/Sharp_esquem%C3%A1tico.png)
 
- - Detector de cámara de gas Geiger-Müller
+ - _Detector de cámara de gas Geiger-Müller_
     
-   Permite medir la radiactividad de un objeto o lugar. El detector está formado por un tubo con un fino hilo metálico a lo largo de su eje (como un capacitor cilíndrico), el espacio entre ellos está aislado y relleno de un gas y el hilo central está conectado a alto voltaje, en este caso 450V, con respecto al tubo. Cuando un fotón de alta energía (gamma) atraviesa el tubo, éste ioniza el gas y los iones negativos se desplazan hacia el ánodo y los positivos hacia el cátodo. En su camino hacia el ánodo, los electrones continuan ionizando el gas y liberando aún más electrones que continuan con el proceso, esto se convierte en una avalancha que produce un pulso de corriente detectable. Por cada partícula que llega se produce un pulso idéntico, esto permite contar la cnatidad de fotones detectados y es precisamente lo que se pretende. 
+   Permite medir la radiactividad de un objeto o lugar en términos de la tasa de dosis recibida. El detector está formado por un tubo con un fino hilo metálico a lo largo de su eje (como un capacitor cilíndrico), el espacio entre ellos está aislado y relleno de un gas y el hilo central está conectado a alto voltaje, en este caso 450V, con respecto al tubo. Cuando un fotón de alta energía (gamma) atraviesa el tubo, éste ioniza el gas y los iones negativos se desplazan hacia el ánodo y los positivos hacia el cátodo. En su camino hacia el ánodo, los electrones continuan ionizando el gas y liberando aún más electrones que continuan con el proceso, esto se convierte en una avalancha que produce un pulso de corriente detectable. **Por cada partícula que llega se produce un pulso idéntico, esto permite contar la cantidad de fotones detectados, la cantidad de fotones por segundo que se registran es una medida proporcional a la tasa de dosis recibida y a la intensidad de la fuente radiactiva.**     
     
-   Este sensor viene acompañado de un sistema electrónico que indica, con la deflexión de la aguja de un galvanómetro, los niveles de tasa de exposición. 
+   Este sensor viene acompañado de un sistema electrónico que indica, con la deflexión de la aguja de un galvanómetro, los niveles de tasa de dosis recibida. La deflexión de la aguja es el resultado del promedio de la cantidad de carga que depositan los fotones en el detector al llegar a él.  
     
 ![Esquematico Geiger-Muller_Identificado](https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/Esquematico%20Geiger-Muller_Identificado.png)
     
