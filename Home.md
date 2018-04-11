@@ -58,6 +58,10 @@ En esta tarjeta está instalado el Microcontrolador de *freescale* MC9S08QE128CL
    **2)** Analógica, lectura de voltaje en el galvanómetro, esta señal es proporcional a los niveles de tasa de dosis que se registran en el equipo. Su amplitud está entre 200mV (sin fuente radiactiva) y 2.5V (con fuente radiactiva a la mínima distancia).
 
 ![Vgalvanometro](https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/Vgalvanometro_recortada.jpg)
+
+Para poder enviar esta señal al microcontrolador fue necesario el mismo tratamiento de la señal que se le hace a la señal proveniente de sesor de proximidad, Buffer+divisor de voltaje.
+
+![esquematico_galvanometro_GM](https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/GM_galvanometro_esquematico.png)
     
  - Láser con Fotodiodo
     
