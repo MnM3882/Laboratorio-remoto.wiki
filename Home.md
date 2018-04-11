@@ -31,7 +31,11 @@ En esta tarjeta está instalado el Microcontrolador de *freescale* MC9S08QE128CL
 - **Sensores**
     - Sensor de proximidad. Sharp GP2Y0A21YK [DataSheet][Sharp]
     
-    Utilizado para determinar la distancia entre la muestra y el detector, su salida es analógica.
+    Utilizado para determinar la distancia entre la muestra y el detector, su salida es analógica. A continuación se muestra la curva característica del sensor:
+
+Para poder enviar esta señal al microcontrolador, fue necesario acondicionar la señal para proteger a la tarjeta y además evitar efecto de carga entre el sensor y el micro. Para evitar el efecto de carga, se utilizó un OPAM ([LM324][LM324]) en configuración de Buffer y a su salida un divisor de voltaje con relación 3/5 para así evitar que el voltaje de entrada al microcontrolador supere 3.3V. En la siguiente imagen se muestra el esquemático del circuito utilizado.
+
+![Esquematico_Sharp](https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/Sharp_esquem%C3%A1tico.png)
     
     - Detector de cámara de gas Geiger-Müller
     
@@ -68,3 +72,5 @@ En esta tarjeta está instalado el Microcontrolador de *freescale* MC9S08QE128CL
 [Sharp]:https://www.sparkfun.com/datasheets/Components/GP2Y0A21YK.pdf
 
 [DEMOQE]:https://www.nxp.com/docs/en/user-guide/DEMOQE128UM.pdf
+
+[LM324]: http://www.ti.com/lit/ds/symlink/lm124-n.pdf
