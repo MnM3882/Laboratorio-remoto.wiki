@@ -33,7 +33,7 @@ En esta tarjeta está instalado el Microcontrolador de *freescale* MC9S08QE128CL
     
      Utilizado para determinar la distancia entre la muestra y el detector, su salida es analógica. A continuación se muestra la curva característica del sensor:
 
-     Para poder enviar esta señal al microcontrolador, fue necesario acondicionar la señal para proteger a la tarjeta y evitar efecto de carga entre el sensor y el micro. Para disminuir el efecto de carga se utilizó un OPAM ([LM324][LM324]) en configuración de Buffer y a su salida un divisor de voltaje con relación 3/5 para así limitar el voltaje de entrada al microcontrolador a máximo 3V. En la siguiente imagen se muestra el esquemático del circuito utilizado.
+Para poder enviar esta señal al microcontrolador, fue necesario acondicionar la señal para proteger a la tarjeta y evitar efecto de carga entre el sensor y el micro. Para disminuir el efecto de carga se utilizó un OPAM ([LM324][LM324]) en configuración de Buffer y a su salida un divisor de voltaje con relación 3/5 para así limitar el voltaje de entrada al microcontrolador a máximo 3V. En la siguiente imagen se muestra el esquemático del circuito utilizado.
 
 ![Esquematico_Sharp](https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/Sharp_esquem%C3%A1tico.png)
     
