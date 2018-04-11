@@ -47,19 +47,23 @@ En esta tarjeta está instalado el Microcontrolador de *freescale* MC9S08QE128CL
     
    De este sistema se tomarán dos señales
     
-    **1)** Digital. Pulsos cuadrados de -12V de amplitud y duración 12\mu s
+   **1)** Digital. Pulsos cuadrados de -12V de amplitud y duración 12us
     
 ![Punto A](https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/Punto%20A.jpg) 
     
-   Esta señal es empleada para contar la cantidad de fotones gamma que llegan al detector.
+   Esta señal es empleada para contar la cantidad de fotones gamma que el detector registra.
     
-    **2)** Analógica, lectura de voltaje en el galvanómetro, esta señal es proporcional a los niveles de tasa de dosis que se registran en el equipo. Su amplitud está entre 200mV (sin fuente radiactiva) y 2.5V (con fuente radiactiva a la mínima distancia).
+   **2)** Analógica, lectura de voltaje en el galvanómetro, esta señal es proporcional a los niveles de tasa de dosis que se registran en el equipo. Su amplitud está entre 200mV (sin fuente radiactiva) y 2.5V (con fuente radiactiva a la mínima distancia).
+
+![Vgalvanometro](https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/Vgalvanometro_recortada.jpg)
     
-- Láser con Fototransistor
+ - Láser con Fotodiodo
     
-En el segundo experimento se van a interponer láminas de dos metales de distintos espesores y estos estarán montados en una noria (rueda giratoria) en un orden determinado, por cada trozo de metal habrán un agujero que dejará pasar la luz del láser  y desde la posición inicial (sin obstáculo) hasta la posición del obstáculo especificado se contarán la cantidad de veces que el haz de luz atraviesa la lámina y así se sabrá si se está en la posición indicada.
+   En el segundo experimento se van a interponer láminas de aluminio y plomo de distintos espesores y estos estarán montados en una noria (rueda giratoria) en un orden determinado y desde la posición inicial (sin obstáculo) hasta la posición del obstáculo especificado se avanzará una cantidad de pasos determinada, en este caso 25 pasos por obstáculo ya que son 8 posibles posiciones y el motor en una vuelta da 200 pasos. Para indicar el momento en que se deben comenzar a contar los pasos, se le hizo un corte a la lámina de la noria y en lo que el microcontrolador detecte un flanco de bajada en la senal registrada del fotodiodo entonces allí es instante en que la cuenta se reinicia.
     
-Cuando no hay obstáculo entre el láser y el fototransistor se registran 200mV, al interponer un objeto se registran 5V. 
+Cuando no hay obstáculo entre el láser y el fototransistor se registran 5V, al interponer un objeto se registran 400mV. En la siguiente imagen se muestra el esquemático del circuito implementado
+
+![fotodiodo_noria](https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/Noria_fotodiodo_esquematico.png)
 
 - Motores paso a paso unipolares
 
