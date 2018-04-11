@@ -47,23 +47,23 @@ Este sensor viene acompañado de un sistema electrónico que indica, con la defl
     
 De este sistema se tomarán dos señales
     
-    **1)** Digital. Pulsos cuadrados de -12V de amplitud y duración 12\mu s
+**1)** Digital. Pulsos cuadrados de -12V de amplitud y duración 12\mu s
     
 ![Punto A](https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/Punto%20A.jpg) 
     
 Esta señal es empleada para contar la cantidad de fotones gamma que llegan al detector.
     
-    **2)** Analógica, lectura de voltaje en el galvanómetro, esta señal es proporcional a los niveles de tasa de dosis que se registran en el equipo. Su amplitud está entre 200mV (sin fuente radiactiva) y 2.5V (con fuente radiactiva a la mínima distancia).
+**2)** Analógica, lectura de voltaje en el galvanómetro, esta señal es proporcional a los niveles de tasa de dosis que se registran en el equipo. Su amplitud está entre 200mV (sin fuente radiactiva) y 2.5V (con fuente radiactiva a la mínima distancia).
     
-    - Láser con Fototransistor
+- Láser con Fototransistor
     
-    En el segundo experimento se van a interponer láminas de dos metales de distintos espesores y estos estarán montados en una noria (rueda giratoria) en un orden determinado, por cada trozo de metal habrán un agujero que dejará pasar la luz del láser  y desde la posición inicial (sin obstáculo) hasta la posición del obstáculo especificado se contarán la cantidad de veces que el haz de luz atraviesa la lámina y así se sabrá si se está en la posición indicada.
+En el segundo experimento se van a interponer láminas de dos metales de distintos espesores y estos estarán montados en una noria (rueda giratoria) en un orden determinado, por cada trozo de metal habrán un agujero que dejará pasar la luz del láser  y desde la posición inicial (sin obstáculo) hasta la posición del obstáculo especificado se contarán la cantidad de veces que el haz de luz atraviesa la lámina y así se sabrá si se está en la posición indicada.
     
-    Cuando no hay obstáculo entre el láser y el fototransistor se registran 200mV, al interponer un objeto se registran 5V. 
+Cuando no hay obstáculo entre el láser y el fototransistor se registran 200mV, al interponer un objeto se registran 5V. 
 
-    - Motores paso a paso unipolares
+- Motores paso a paso unipolares
 
-    Se utilizarán dos motores paso a paso unipolares. Uno acoplado a la noria donde se encuentran las láminas de Al y Pb para hacerla girar y cambiar de obstáculo y otro acoplado a un riel que permitirá aumentar o disminuir la distancia detector muestra. Para controlar los motores es necesario utilizar un integrado que contenga por lo menos 4 darlington en su interior, uno por cada bobina de los motores, como es el caso de [ULN2064](ULN2064) o [ULN2003AN][ULN2003AN] y hacerles llegar desde el DemoQE128 las señales de giro. 
+Se utilizarán dos motores paso a paso unipolares. Uno acoplado a la noria donde se encuentran las láminas de Al y Pb para hacerla girar y cambiar de obstáculo y otro acoplado a un riel que permitirá aumentar o disminuir la distancia detector muestra. Para controlar los motores es necesario utilizar un integrado que contenga por lo menos 4 darlington en su interior, uno por cada bobina de los motores, como es el caso de [ULN2064](ULN2064) o [ULN2003AN][ULN2003AN] y hacerles llegar desde el DemoQE128 las señales de giro. 
 
 [ULN2064]:http://www.st.com/content/ccc/resource/technical/document/datasheet/07/e7/0f/b6/ef/2d/41/88/CD00000177.pdf/files/CD00000177.pdf/jcr:content/translations/en.CD00000177.pdf
 
