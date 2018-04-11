@@ -39,21 +39,21 @@ En esta tarjeta está instalado el Microcontrolador de *freescale* MC9S08QE128CL
 
  - Detector de cámara de gas Geiger-Müller
     
-Permite medir la radiactividad de un objeto o lugar. El detector está formado por un tubo con un fino hilo metálico a lo largo de su eje (como un capacitor cilíndrico), el espacio entre ellos está aislado y relleno de un gas y el hilo central está conectado a alto voltaje, en este caso 450V, con respecto al tubo. Cuando un fotón de alta energía (gamma) atraviesa el tubo, éste ioniza el gas y los iones negativos se desplazan hacia el ánodo y los positivos hacia el cátodo. En su camino hacia el ánodo, los electrones continuan ionizando el gas y liberando aún más electrones que continuan con el proceso, esto se convierte en una avalancha que produce un pulso de corriente detectable. Por cada partícula que llega se produce un pulso idéntico, esto permite contar la cnatidad de fotones detectados y es precisamente lo que se pretende. 
+   Permite medir la radiactividad de un objeto o lugar. El detector está formado por un tubo con un fino hilo metálico a lo largo de su eje (como un capacitor cilíndrico), el espacio entre ellos está aislado y relleno de un gas y el hilo central está conectado a alto voltaje, en este caso 450V, con respecto al tubo. Cuando un fotón de alta energía (gamma) atraviesa el tubo, éste ioniza el gas y los iones negativos se desplazan hacia el ánodo y los positivos hacia el cátodo. En su camino hacia el ánodo, los electrones continuan ionizando el gas y liberando aún más electrones que continuan con el proceso, esto se convierte en una avalancha que produce un pulso de corriente detectable. Por cada partícula que llega se produce un pulso idéntico, esto permite contar la cnatidad de fotones detectados y es precisamente lo que se pretende. 
     
-Este sensor viene acompañado de un sistema electrónico que indica, con la deflexión de la aguja de un galvanómetro, los niveles de tasa de exposición. 
+   Este sensor viene acompañado de un sistema electrónico que indica, con la deflexión de la aguja de un galvanómetro, los niveles de tasa de exposición. 
     
 ![Esquematico Geiger-Muller_Identificado](https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/Esquematico%20Geiger-Muller_Identificado.png)
     
-De este sistema se tomarán dos señales
+   De este sistema se tomarán dos señales
     
-**1)** Digital. Pulsos cuadrados de -12V de amplitud y duración 12\mu s
+    **1)** Digital. Pulsos cuadrados de -12V de amplitud y duración 12\mu s
     
 ![Punto A](https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/Punto%20A.jpg) 
     
-Esta señal es empleada para contar la cantidad de fotones gamma que llegan al detector.
+   Esta señal es empleada para contar la cantidad de fotones gamma que llegan al detector.
     
-**2)** Analógica, lectura de voltaje en el galvanómetro, esta señal es proporcional a los niveles de tasa de dosis que se registran en el equipo. Su amplitud está entre 200mV (sin fuente radiactiva) y 2.5V (con fuente radiactiva a la mínima distancia).
+    **2)** Analógica, lectura de voltaje en el galvanómetro, esta señal es proporcional a los niveles de tasa de dosis que se registran en el equipo. Su amplitud está entre 200mV (sin fuente radiactiva) y 2.5V (con fuente radiactiva a la mínima distancia).
     
 - Láser con Fototransistor
     
