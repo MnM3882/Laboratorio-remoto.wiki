@@ -43,7 +43,7 @@ En esta tarjeta está instalado el Microcontrolador de *freescale* MC9S08QE128CL
     
    Este sensor viene acompañado de un sistema electrónico que indica, con la deflexión de la aguja de un galvanómetro, los niveles de tasa de exposición. 
     
-![Esquematico Geiger-Muller_Identificado](https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/Esquematico%20Geiger-Muller_Identificado.png)
+![Esquematico Geiger-Muller_Identificado](https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/Esquematico%20Geiger-Muller_Identificado.png | width=100)
     
    De este sistema se tomarán dos señales
     
