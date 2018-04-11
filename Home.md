@@ -51,7 +51,9 @@ En esta tarjeta está instalado el Microcontrolador de *freescale* MC9S08QE128CL
     
 ![Punto A](https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/Punto%20A.jpg) 
     
-   Esta señal es empleada para contar la cantidad de fotones gamma que el detector registra. Como esta señal no es adecuada para entrar al micro, con un comparador [LM311][LM311] y seguido de un negador [7404][7404] se generaron pulsos de amplitud 5V con la misma duración que los pulsos originales. 
+   Esta señal es empleada para contar la cantidad de fotones gamma que el detector registra. Como esta señal no es adecuada para entrar al micro, con un comparador [LM311][LM311] y seguido de un negador [7404][7404] se generaron pulsos de amplitud 5V con la misma duración que los pulsos originales y nuevamente se añade al diseño el divisro de voltaje 3/5 para limitar el voltaje de entrada al micro. El circuito utilizado es el que sigue a continuación. 
+
+![esquematico_GM_pulsos](https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/GM_pulso_cuadrado_comparador_esquematico.png)
     
    **2)** Analógica, lectura de voltaje en el galvanómetro, esta señal es proporcional a los niveles de tasa de dosis que se registran en el equipo. Su amplitud está entre 200mV (sin fuente radiactiva) y 2.5V (con fuente radiactiva a la mínima distancia).
 
