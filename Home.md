@@ -99,9 +99,11 @@ Es preciso acotar que fue necesario utilizar en ambos circuitos el divisor de vo
 
    Cada motor tiene en su interior cuatro bobinas, como se muestra en la figura anterio. Del motor salen 6 cables, cuatro son los extremos de las bobinas y dos son los llamados "comunes" que son la toma central de cada bobina. Los comunes son conectados a Vcc, 5V en este caso, y los extremos de las bobinas son conectados al colector de cada arreglo de Darlington, tal como se muestra en la imagen que continua.
 
+![stepper_motor_driver](https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/stepper_motor_driver.jpg)
+
 En la siguiente imagen que especifican los puertos del DEMOQE utilizados y de donde proviene la señal. 
 
-![stepper_motor_driver](https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/stepper_motor_driver.jpg)
+![DEMOpines](https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/DEMOQE_pines.png)
  
 
 [ULN2064]:http://www.st.com/content/ccc/resource/technical/document/datasheet/07/e7/0f/b6/ef/2d/41/88/CD00000177.pdf/files/CD00000177.pdf/jcr:content/translations/en.CD00000177.pdf
