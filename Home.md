@@ -83,7 +83,7 @@ Como se observa, fue necesario una vez más utilizar el divisor de voltaje para 
 
    Este tipo de sensor tienen un diodo emisor de luz y un transistor cuya base es sensible a la luz, cuando el diodo conduce y emite luz, mientras no haya ningún obstáculo en el medio, el transistor está conduciendo y en el colector habrá un voltaje cercano a 0V, 400mV en este caso, y al haber obstáculo no hay paso de corriente entre el colector y el emisor así que en el colector se registra aproximadamente 5V.
  
-**2) Switches **
+**2) Switches**
 
 ![switche_final de carrera](https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/Tope_electromecanico_esquematico.png)
 
