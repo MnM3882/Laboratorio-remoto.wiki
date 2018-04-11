@@ -71,6 +71,22 @@ Para poder enviar esta señal al microcontrolador fue necesario el mismo tratami
 
 ![fotodiodo_noria](https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/Noria_fotodiodo_esquematico.png)
 
+ - Sensores para determinar el final de carrera
+   Para poder controlar el movimiento del carrito que mueve al detector sobre el riel, es necesario tener sensores que indique que se ha llegado a cualquiera de los dos topes del riel y detener el movimiento del motor. Para ello se utilizaron dos tipos de sensores:
+
+**1) Optoacopladores**
+
+![optoacoplador](https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/Optoacoplador_esquematico.png)
+
+
+   Este tipo de sensor tienen un diodo emisor de luz y un transistor cuya base es sensible a la luz, cuando el diodo conduce y emite luz, mientras no haya ningún obstáculo en el medio, el transistor está conduciendo y en el colector habrá un voltaje cercano a 0V, 400mV en este caso, y al haber obstáculo no hay paso de corriente entre el colector y el emisor así que en el colector se registra aproximadamente 5V.  
+**2) Switches **
+
+![switche_final de carrera](https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/Tope_electromecanico_esquematico.png)
+
+Este es un sensor electromecánico, en lo que se cierra el circuito (llegó al tope el carrito) hay conducción por lo que hay 5V a la salida y en caso contrario hay 0V.
+
+
  - Motores paso a paso unipolares
 
    Se utilizan dos motores paso a paso unipolares. Uno acoplado a la noria donde se encuentran las láminas de Al y Pb para hacerla girar y cambiar de obstáculo y otro acoplado a un riel que permite aumentar o disminuir la distancia detector muestra. Para controlar los motores es necesario utilizar un integrado que contenga por lo menos 4 darlington en su interior, uno por cada bobina de los motores, como es el caso de [ULN2064](ULN2064) o [ULN2003AN][ULN2003AN] y hacerles llegar desde el DemoQE128 las señales de giro que energizan las bases de los darlington y perminen el paso de corriente por las bobinas de cada motor.
