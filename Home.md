@@ -23,7 +23,7 @@ Manteniendo la distancia detector-muestra fija, el usuario interpone en este esp
 Nuevamente, el usuario verá en pantalla la imagen en tiempo real del experimento, el valor del voltaje aplicado al detector, la distancia entre la muestra y el detector, el tipo de material de la lámina que se está usando como obstáculo y el espesor del mismo, la ventana temporal en la que se llevará a cabo la medida y la intensidad registrada. Mientras tanto, el estudiante fijará la distancia detector-muestra, el material de la lámina obstáculo y su espesor. Una vez culminado el tiempo de medida, los datos serán almacenados para que el usuario pueda realizar el análisis que desee.
 
 ### Desarrollo del proyecto
-- **Tarjeta de desarrollo DemoQE128**
+- **[Tarjeta de desarrollo DemoQE128][DemoQE]**
 
 En esta tarjeta está instalado el Microcontrolador de *freescale* MC9S08QE128CLH. Esta tarjeta permite el control de todo el sistema, se le conectan las señales de los sensores, ella las digitaliza y las envia a la computadora por puerto serial. Así mismo, entrega las señales de giro a los motores y recibe las instrucciones del usuario para cambiar los parámetros del experimento.
 
@@ -66,3 +66,5 @@ En esta tarjeta está instalado el Microcontrolador de *freescale* MC9S08QE128CL
 [ULN2003AN]:http://www.ti.com/lit/ds/symlink/uln2003a.pdf
 
 [Sharp]:https://www.sparkfun.com/datasheets/Components/GP2Y0A21YK.pdf
+
+[DEMOQE]:https://www.nxp.com/docs/en/user-guide/DEMOQE128UM.pdf
