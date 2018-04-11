@@ -51,7 +51,7 @@ En esta tarjeta está instalado el Microcontrolador de *freescale* MC9S08QE128CL
     
 ![Punto A](https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/Punto%20A.jpg) 
     
-   Esta señal es empleada para contar la cantidad de fotones gamma que el detector registra. Como esta señal no es adecuada para entrar al micro, con un comparador [LM311][LM311] y seguido de un negador [7404][7404] se generaron pulsos de amplitud 5V con la misma duración que los pulsos originales y nuevamente se añade al diseño el divisro de voltaje 3/5 para limitar el voltaje de entrada al micro. El circuito utilizado es el que sigue a continuación. 
+   Esta señal es empleada para contar la cantidad de fotones gamma que el detector registra. Como esta señal no es adecuada para entrar al micro, con un comparador [LM311][LM311] y seguido de un negador [7404][7404] se generaron pulsos de amplitud 5V con la misma duración que los pulsos originales y nuevamente se añade al diseño el divisor de voltaje 3/5 para limitar el voltaje de entrada al micro. El circuito utilizado es el que sigue a continuación. 
 
 ![esquematico_GM_pulsos](https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/GM_pulso_cuadrado_comparador_esquematico.png)
     
@@ -71,6 +71,8 @@ Para poder enviar esta señal al microcontrolador fue necesario el mismo tratami
 
 ![fotodiodo_noria](https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/Noria_fotodiodo_esquematico.png)
 
+Como se observa, fue necesario una vez más utilizar el divisor de voltaje para limitar la entrada al microcontrolador a 3V.
+
  - Sensores para determinar el final de carrera
    Para poder controlar el movimiento del carrito que mueve al detector sobre el riel, es necesario tener sensores que indique que se ha llegado a cualquiera de los dos topes del riel y detener el movimiento del motor. Para ello se utilizaron dos tipos de sensores:
 
@@ -79,13 +81,15 @@ Para poder enviar esta señal al microcontrolador fue necesario el mismo tratami
 ![optoacoplador](https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/Optoacoplador_esquematico.png)
 
 
-   Este tipo de sensor tienen un diodo emisor de luz y un transistor cuya base es sensible a la luz, cuando el diodo conduce y emite luz, mientras no haya ningún obstáculo en el medio, el transistor está conduciendo y en el colector habrá un voltaje cercano a 0V, 400mV en este caso, y al haber obstáculo no hay paso de corriente entre el colector y el emisor así que en el colector se registra aproximadamente 5V.  
+   Este tipo de sensor tienen un diodo emisor de luz y un transistor cuya base es sensible a la luz, cuando el diodo conduce y emite luz, mientras no haya ningún obstáculo en el medio, el transistor está conduciendo y en el colector habrá un voltaje cercano a 0V, 400mV en este caso, y al haber obstáculo no hay paso de corriente entre el colector y el emisor así que en el colector se registra aproximadamente 5V.
+ 
 **2) Switches **
 
 ![switche_final de carrera](https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/Tope_electromecanico_esquematico.png)
 
 Este es un sensor electromecánico, en lo que se cierra el circuito (llegó al tope el carrito) hay conducción por lo que hay 5V a la salida y en caso contrario hay 0V.
 
+Es preciso acotar que fue necesario utilizar en ambos circuitos el divisor de voltaje para limitar la entrada al microcontrolador a 3V.
 
  - Motores paso a paso unipolares
 
