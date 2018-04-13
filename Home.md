@@ -1,4 +1,3 @@
-
 # Laboratorio remoto
 Se desea realizar el montaje de dos experimentos relacionados con radiación gamma que serán monitoreados y controlados de forma remota.
 
@@ -8,40 +7,41 @@ Se desea realizar el montaje de dos experimentos relacionados con radiación gam
     
 Se determina la relación entre la intensidad de la radiación gamma y la distancia que separa al detector de la muestra radiactiva. 
 
-El detector que se utilizará es un detector de cámara de gas de tipo Geiger-Müller, este detector determina tasa de dosis, esta variable es proporcional a la intensidad de la radiación. 
+El detector que se utilizará es un detector de cámara de gas de tipo Geiger-Müller, con este detector se determina la tasa de dosis equivalente, esta variable es proporcional a la intensidad de la radiación. 
 
 
-El usuario verá en pantalla la imagen en tiempo real del experimento, el valor del voltaje aplicado al detector, la distancia entre la muestra y el detector, la ventana temporal en la que se llevará a cabo la medida y la intensidad registrada. Por otro lado, el estudiante fijará la distancia detector-muestra. Al finalizar la experiencia, los datos serán almacenados para que el usuario pueda realizar el análisis que desee.
+El usuario fijará la distancia detector-muestra, verá en pantalla la imagen en tiempo real del experimento, el valor del voltaje aplicado al detector, la distancia entre la muestra y el detector, la ventana temporal en la que se llevará a cabo la medida y la tasa de dosis registrada. Al finalizar la experiencia, los datos serán almacenados para que el usuario pueda realizar el análisis que desee.
 
 - **Segundo experimento**
 
 Se observa y caracteriza la atenuación de la radiación debido a su paso a través de la materia, usando láminas de Al y Pb. 
 
-Manteniendo la distancia detector-muestra fija, el usuario interpone en este espacio láminas de dos materiales diferentes (aluminio y plomo) y selecciona el espesor de la lámina utilizada. En este caso, se estudia la relación existente entre el tipo de material y el espesor de este, con la intensidad de la radiación. 
+Manteniendo la distancia detector-muestra fija, el usuario interpone en este espacio láminas de dos materiales diferentes (aluminio y plomo) y selecciona el espesor de la lámina utilizada. En esta experiencia se estudia la relación existente entre el tipo de material y el espesor de éste con la intensidad de la radiación. 
 
-
-Nuevamente, el usuario verá en pantalla la imagen en tiempo real del experimento, el valor del voltaje aplicado al detector, la distancia entre la muestra y el detector, el tipo de material de la lámina que se está usando como obstáculo y el espesor del mismo, la ventana temporal en la que se llevará a cabo la medida y la intensidad registrada. Mientras tanto, el estudiante fijará la distancia detector-muestra, el material de la lámina obstáculo y su espesor. Una vez culminado el tiempo de medida, los datos serán almacenados para que el usuario pueda realizar el análisis que desee.
+El usuario fijará el material de la lámina obstáculo y su espesor, además verá en pantalla la imagen en tiempo real del experimento, el valor del voltaje aplicado al detector, la distancia entre la muestra y el detector, el tipo de material de la lámina que se está usando como obstáculo y el espesor del mismo, la ventana temporal en la que se llevará a cabo la medida y la tasa de dosis equivamente registrada. Una vez culminado el tiempo de medida, los datos serán almacenados para que el usuario pueda realizar el análisis que desee.
 
 ## Desarrollo del proyecto
+A continuación se describen las partes que componen la sección analógica del proyecto.
 ### [Tarjeta de desarrollo DemoQE128][DemoQE]
 
-En esta tarjeta está instalado el Microcontrolador de *freescale* MC9S08QE128CLH. Esta tarjeta permite el control de todo el sistema, se le conectan las señales de los sensores, ella las digitaliza y las envia a la computadora por puerto serial. Así mismo, entrega las señales de giro a los motores y recibe las instrucciones del usuario para cambiar los parámetros del experimento.
+En esta tarjeta está instalado el Microcontrolador de *freescale* MC9S08QE128CLH. Esta tarjeta permite el control de todo el sistema, se le conectan las señales de los sensores, ella las digitaliza y las envia a la computadora por puerto serial. Así mismo, recibe las instrucciones del usuario para cambiar los parámetros del experimento y entrega las señales de giro a los motores que hacen que la distancia detector muestra y la lámina obstáculo cambien.
 
 
-### Sensores
+### Sensores utilizados
  - _**Sensor de proximidad. Sharp GP2Y0A21YK [DataSheet][Sharp]**_
     
    Utilizado para determinar la distancia entre la muestra y el detector, su salida es analógica. A continuación se muestra la curva característica del sensor a partir de 9cm de separación entre el sensor y un trozo de papel blanco solidario al detector:
 
-![Sharp](https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/sharp-VvsD.png)
+<p> <img src="https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/sharp-VvsD.png"  height="400" width = "600"> 
 
-   Para poder enviar esta señal al microcontrolador, fue necesario acondicionar la señal para proteger a la tarjeta y evitar efecto de carga entre el sensor y el micro. Para disminuir el efecto de carga se utilizó un OPAM ([LM324][LM324]) en configuración de Buffer y a su salida un divisor de voltaje con relación 3/5 para así limitar el voltaje de entrada al microcontrolador a máximo 3V. En la siguiente imagen se muestra el esquemático del circuito utilizado.
+   Para poder enviar esta señal al microcontrolador fue necesario acondicionarla para proteger a la tarjeta y evitar efecto de carga entre el sensor y el micro. Para disminuir el efecto de carga se utilizó un OPAM ([LM324][LM324]) en configuración de Buffer y a su salida un divisor de voltaje con relación 3/5 para así limitar el voltaje de entrada al microcontrolador a máximo 3V, aún cuando el voltaje máximo a la salida del sensor no superaba 3V al estar alimentado con 5V si ocurre alguna falla se podría tener a la salida del sensor 5V y afectar al microcontrolador. En la siguiente imagen se muestra el esquemático del circuito utilizado.
 
-![Esquematico_Sharp](https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/Sharp_esquem%C3%A1tico.png)
+<img src="https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/Sharp_esquem%C3%A1tico.png" height="350" width="350">
+
 
  - _**Detector de cámara de gas Geiger-Müller**_
     
-   Permite medir la radiactividad de un objeto o lugar en términos de la tasa de dosis recibida. El detector está formado por un tubo con un fino hilo metálico a lo largo de su eje (como un capacitor cilíndrico), el espacio entre ellos está aislado y relleno de un gas y el hilo central está conectado a alto voltaje, en este caso 450V, con respecto al tubo. Cuando un fotón de alta energía (gamma) atraviesa el tubo, éste ioniza el gas y los iones negativos se desplazan hacia el ánodo y los positivos hacia el cátodo. En su camino hacia el ánodo, los electrones continuan ionizando el gas y liberando aún más electrones que continuan con el proceso, esto se convierte en una avalancha que produce un pulso de corriente detectable. **Por cada partícula que llega se produce un pulso idéntico, esto permite contar la cantidad de fotones detectados, la cantidad de fotones por segundo que se registran es una medida proporcional a la tasa de dosis recibida y a la intensidad de la fuente radiactiva.**     
+   Permite medir la radiactividad de un objeto o lugar en términos de la tasa de dosis efectiva. El detector está formado por un tubo con un fino hilo metálico a lo largo de su eje (como un capacitor cilíndrico), el espacio entre ellos está aislado y relleno de un gas y el hilo central está conectado a alto voltaje, en este caso 450V, con respecto al tubo. Cuando un fotón de alta energía (gamma) atraviesa el tubo, éste ioniza el gas y los iones negativos se desplazan hacia el ánodo y los positivos hacia el cátodo. En su camino hacia el ánodo, los electrones continuan ionizando el gas y liberando aún más electrones que continuan con el proceso, esto se convierte en una avalancha que produce un pulso de corriente detectable. **Por cada partícula que llega se produce un pulso idéntico, esto permite contar la cantidad de fotones detectados, la cantidad de fotones por segundo que se registran es una medida proporcional a la tasa de dosis recibida y a la intensidad de la fuente radiactiva.**     
     
    Este sensor viene acompañado de un sistema electrónico que indica, con la deflexión de la aguja de un galvanómetro, los niveles de tasa de dosis recibida. La deflexión de la aguja es el resultado del promedio de la cantidad de carga que depositan los fotones en el detector al llegar a él.  
     
