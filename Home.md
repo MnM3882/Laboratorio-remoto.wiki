@@ -38,7 +38,6 @@ En esta tarjeta está instalado el Microcontrolador de *freescale* MC9S08QE128CL
 
 <img src="https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/Sharp_esquem%C3%A1tico.png" height="350" width="400">
 
-
  - _**Detector de cámara de gas Geiger-Müller**_
     
    Permite medir la radiactividad de un objeto o lugar en términos de la tasa de dosis efectiva. El detector está formado por un tubo con un fino hilo metálico a lo largo de su eje (como un capacitor cilíndrico), el espacio entre ellos está aislado y relleno de un gas y el hilo central está conectado a alto voltaje, en este caso 450V, con respecto al tubo. Cuando un fotón de alta energía (gamma) atraviesa el tubo, éste ioniza el gas y los iones negativos se desplazan hacia el ánodo y los positivos hacia el cátodo. En su camino hacia el ánodo, los electrones continuan ionizando el gas y liberando aún más electrones que continuan con el proceso, esto se convierte en una avalancha que produce un pulso de corriente detectable. **Por cada partícula que llega se produce un pulso idéntico, esto permite contar la cantidad de fotones detectados, la cantidad de fotones por segundo que se registran es una medida proporcional a la tasa de dosis recibida y a la intensidad de la fuente radiactiva.**     
@@ -50,29 +49,30 @@ En esta tarjeta está instalado el Microcontrolador de *freescale* MC9S08QE128CL
    De este sistema se tomarán dos señales
     
    **1) Digital** Pulsos cuadrados de -12V de amplitud y duración 12us
+
+
 <img src="https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/Punto%20A.jpg" alt= "Punto A" height="350" width="400">
+
     
    Esta señal es empleada para contar la cantidad de fotones gamma que el detector registra. Como esta señal no es adecuada para entrar al micro, con un comparador [LM311][LM311] y seguido de un negador [7404][7404] se generaron pulsos de amplitud 5V con la misma duración que los pulsos originales y nuevamente se añade al diseño el divisor de voltaje 3/5 para limitar el voltaje de entrada al micro. El circuito utilizado es el que sigue a continuación. 
 
-
 <img src="https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/GM_pulso_cuadrado_comparador_esquematico.png" alt= "esquematico_GM_pulsos" height="350" width="400">
 
-    
    **2) Analógica**, lectura de voltaje en el galvanómetro, esta señal es proporcional a los niveles de tasa de dosis que se registran en el equipo. Su amplitud está entre 200mV (sin fuente radiactiva) y 2.5V (con fuente radiactiva a la mínima distancia, 1cm).
 
 <img src="https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/Vgalvanometro_recortada.jpg" alt= "Vgalvanometro" height="350" width="400">
 
    Para poder enviar esta señal al microcontrolador fue necesario el mismo tratamiento de la señal que se le hace a la señal proveniente de sesor de proximidad, Buffer+divisor de voltaje.
 
-![esquematico_galvanometro_GM](https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/GM_galvanometro_esquematico.png)
-    
+<img src="https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/GM_galvanometro_esquematico.png" alt= "esquematico_galvanometro_GM" height="350" width="400">
+
  - _**Láser con Fotodiodo**_
     
    En el segundo experimento se van a interponer láminas de aluminio y plomo de distintos espesores y estos estarán montados en una noria (rueda giratoria) en un orden determinado y desde la posición inicial (sin obstáculo) hasta la posición del obstáculo especificado se avanzará una cantidad de pasos determinada, en este caso 25 pasos por obstáculo ya que son 8 posibles posiciones y el motor en una vuelta da 200 pasos. Para indicar el momento en que se deben comenzar a contar los pasos, se le hizo un corte a la lámina de la noria y en lo que el microcontrolador detecte un flanco de bajada en la senal registrada del fotodiodo entonces allí es instante en que la cuenta se reinicia.
     
    Cuando no hay obstáculo entre el láser y el fototransistor se registran 5V, al interponer un objeto se registran 400mV. En la siguiente imagen se muestra el esquemático del circuito implementado
 
-![fotodiodo_noria](https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/Noria_fotodiodo_esquematico.png)
+<img src="https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/Noria_fotodiodo_esquematico.png" alt= "esquematicofotodiodo_noria" height="350" width="400">
 
    Como se observa, fue necesario una vez más utilizar el divisor de voltaje para limitar la entrada al microcontrolador a 3V.
 
@@ -82,14 +82,13 @@ En esta tarjeta está instalado el Microcontrolador de *freescale* MC9S08QE128CL
 
    **1) Optoacopladores**
 
-![optoacoplador](https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/Optoacoplador_esquematico.png)
-
+<img src="https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/Optoacoplador_esquematico.png" alt= "esquematico_optoacoplador" height="350" width="400">
 
    Este tipo de sensor tienen un diodo emisor de luz y un transistor cuya base es sensible a la luz, cuando el diodo conduce y emite luz, mientras no haya ningún obstáculo en el medio, el transistor está conduciendo y en el colector habrá un voltaje cercano a 0V, 400mV en este caso, y al haber obstáculo no hay paso de corriente entre el colector y el emisor así que en el colector se registra aproximadamente 5V.
  
    **2) Switches**
 
-![switche_final de carrera](https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/Tope_electromecanico_esquematico.png)
+<img src="https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/Tope_electromecanico_esquematico.png" alt= "esquematico_switche_final de carrera" height="350" width="400">
 
    Este es un sensor electromecánico, en lo que se cierra el circuito (llegó al tope el carrito) hay conducción por lo que hay 5V a la salida y en caso contrario hay 0V.
 
@@ -99,15 +98,16 @@ En esta tarjeta está instalado el Microcontrolador de *freescale* MC9S08QE128CL
 
    Se utilizan dos motores paso a paso unipolares. Uno acoplado a la noria donde se encuentran las láminas de Al y Pb para hacerla girar y cambiar de obstáculo y otro acoplado a un riel que permite aumentar o disminuir la distancia detector muestra. Para controlar los motores es necesario utilizar un integrado que contenga por lo menos 4 darlington en su interior, uno por cada bobina de los motores, como es el caso de [ULN2064](ULN2064) o [ULN2003AN][ULN2003AN] y hacerles llegar desde el DemoQE128 las señales de giro que energizan las bases de los darlington y perminen el paso de corriente por las bobinas de cada motor.
 
-![stepper_motor](https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/unipolar1.png)
+<img src="https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/unipolar1.png" alt= "stepper_motor" height="350" width="400">
 
    Cada motor tiene en su interior cuatro bobinas, como se muestra en la figura anterio. Del motor salen 6 cables, cuatro son los extremos de las bobinas y dos son los llamados "comunes" que son la toma central de cada bobina. Los comunes son conectados a Vcc, 5V en este caso, y los extremos de las bobinas son conectados al colector de cada arreglo de Darlington, tal como se muestra en la imagen que continua.
 
-![stepper_motor_driver](https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/stepper_motor_driver.jpg)
+
+<img src="https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/stepper_motor_driver.jpg" alt= "stepper_motor_driver" height="350" width="400">
 
 En la siguiente imagen que especifican los puertos del DEMOQE utilizados y de donde proviene la señal. 
 
-![DEMOpines](https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/DEMOQE_pines.png)
+<img src="https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/DEMOQE_pines.png" alt= "DEMOpines" height="800" width="400">
  
 
 [ULN2064]:http://www.st.com/content/ccc/resource/technical/document/datasheet/07/e7/0f/b6/ef/2d/41/88/CD00000177.pdf/files/CD00000177.pdf/jcr:content/translations/en.CD00000177.pdf
