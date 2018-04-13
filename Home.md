@@ -107,7 +107,7 @@ En esta tarjeta está instalado el Microcontrolador de *freescale* MC9S08QE128CL
 
 En la siguiente imagen que especifican los puertos del DEMOQE utilizados y de donde proviene la señal. 
 
-<img src="https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/DEMOQE_pines.png" alt= "DEMOpines" height="800" width="400">
+<img src="https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/DEMOQE_pines.png" alt= "DEMOpines" height="500" width="300">
  
 
 [ULN2064]:http://www.st.com/content/ccc/resource/technical/document/datasheet/07/e7/0f/b6/ef/2d/41/88/CD00000177.pdf/files/CD00000177.pdf/jcr:content/translations/en.CD00000177.pdf
