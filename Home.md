@@ -20,6 +20,10 @@ Manteniendo la distancia detector-muestra fija, el usuario interpone en este esp
 
 El usuario fijará el material de la lámina obstáculo y su espesor, además verá en pantalla la imagen en tiempo real del experimento, el valor del voltaje aplicado al detector, la distancia entre la muestra y el detector, el tipo de material de la lámina que se está usando como obstáculo y el espesor del mismo, la ventana temporal en la que se llevará a cabo la medida y la tasa de dosis equivamente registrada. Una vez culminado el tiempo de medida, los datos serán almacenados para que el usuario pueda realizar el análisis que desee.
 
+## Sistema diseñado y ensamblado
+
+<p> <img src="https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/Exp8.jpg" alt="Imagen montaje"  height="400" width = "800"> 
+
 ## Desarrollo del proyecto
 A continuación se describen las partes que componen la sección analógica del proyecto.
 ### [Tarjeta de desarrollo DemoQE128][DemoQE]
@@ -29,16 +33,21 @@ En esta tarjeta está instalado el Microcontrolador de *freescale* MC9S08QE128CL
 
 ### Sensores utilizados
  - _**Sensor de proximidad. Sharp GP2Y0A21YK [DataSheet][Sharp]**_
+
+<img src="https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/Sharp.png"  alt= "imagen del sharp" height="200" width = "200"> 
     
    Utilizado para determinar la distancia entre la muestra y el detector, su salida es analógica. A continuación se muestra la curva característica del sensor a partir de 9cm de separación entre el sensor y un trozo de papel blanco solidario al detector:
 
-<p> <img src="https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/sharp-VvsD.png"  height="400" width = "600"> 
+<img src="https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/sharp-VvsD.png" alt="sharp_curva_caracteristica" height="400" width = "600"> 
 
    Para poder enviar esta señal al microcontrolador fue necesario acondicionarla para proteger a la tarjeta y evitar efecto de carga entre el sensor y el micro. Para disminuir el efecto de carga se utilizó un OPAM ([LM324][LM324]) en configuración de Buffer y a su salida un divisor de voltaje con relación 3/5 para así limitar el voltaje de entrada al microcontrolador a máximo 3V, aún cuando el voltaje máximo a la salida del sensor no superaba 3V al estar alimentado con 5V si ocurre alguna falla se podría tener a la salida del sensor 5V y afectar al microcontrolador. En la siguiente imagen se muestra el esquemático del circuito utilizado.
 
-<img src="https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/Sharp_esquem%C3%A1tico.png" height="350" width="400">
+<img src="https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/Sharp_esquem%C3%A1tico.png" alt= "Sharp_esquematico" height="350" width="400">
 
  - _**Detector de cámara de gas Geiger-Müller**_
+
+<img src="https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/GM1.jpg" alt = "GM tubo y electronica" height="350" width="450">
+
     
    Permite medir la radiactividad de un objeto o lugar en términos de la tasa de dosis efectiva. El detector está formado por un tubo con un fino hilo metálico a lo largo de su eje (como un capacitor cilíndrico), el espacio entre ellos está aislado y relleno de un gas y el hilo central está conectado a alto voltaje, en este caso 450V, con respecto al tubo. Cuando un fotón de alta energía (gamma) atraviesa el tubo, éste ioniza el gas y los iones negativos se desplazan hacia el ánodo y los positivos hacia el cátodo. En su camino hacia el ánodo, los electrones continuan ionizando el gas y liberando aún más electrones que continuan con el proceso, esto se convierte en una avalancha que produce un pulso de corriente detectable. **Por cada partícula que llega se produce un pulso idéntico, esto permite contar la cantidad de fotones detectados, la cantidad de fotones por segundo que se registran es una medida proporcional a la tasa de dosis recibida y a la intensidad de la fuente radiactiva.**     
     
