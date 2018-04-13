@@ -36,7 +36,7 @@ En esta tarjeta está instalado el Microcontrolador de *freescale* MC9S08QE128CL
 
    Para poder enviar esta señal al microcontrolador fue necesario acondicionarla para proteger a la tarjeta y evitar efecto de carga entre el sensor y el micro. Para disminuir el efecto de carga se utilizó un OPAM ([LM324][LM324]) en configuración de Buffer y a su salida un divisor de voltaje con relación 3/5 para así limitar el voltaje de entrada al microcontrolador a máximo 3V, aún cuando el voltaje máximo a la salida del sensor no superaba 3V al estar alimentado con 5V si ocurre alguna falla se podría tener a la salida del sensor 5V y afectar al microcontrolador. En la siguiente imagen se muestra el esquemático del circuito utilizado.
 
-<img src="https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/Sharp_esquem%C3%A1tico.png" height="350" width="350">
+<img src="https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/Sharp_esquem%C3%A1tico.png" height="350" width="400">
 
 
  - _**Detector de cámara de gas Geiger-Müller**_
@@ -44,22 +44,23 @@ En esta tarjeta está instalado el Microcontrolador de *freescale* MC9S08QE128CL
    Permite medir la radiactividad de un objeto o lugar en términos de la tasa de dosis efectiva. El detector está formado por un tubo con un fino hilo metálico a lo largo de su eje (como un capacitor cilíndrico), el espacio entre ellos está aislado y relleno de un gas y el hilo central está conectado a alto voltaje, en este caso 450V, con respecto al tubo. Cuando un fotón de alta energía (gamma) atraviesa el tubo, éste ioniza el gas y los iones negativos se desplazan hacia el ánodo y los positivos hacia el cátodo. En su camino hacia el ánodo, los electrones continuan ionizando el gas y liberando aún más electrones que continuan con el proceso, esto se convierte en una avalancha que produce un pulso de corriente detectable. **Por cada partícula que llega se produce un pulso idéntico, esto permite contar la cantidad de fotones detectados, la cantidad de fotones por segundo que se registran es una medida proporcional a la tasa de dosis recibida y a la intensidad de la fuente radiactiva.**     
     
    Este sensor viene acompañado de un sistema electrónico que indica, con la deflexión de la aguja de un galvanómetro, los niveles de tasa de dosis recibida. La deflexión de la aguja es el resultado del promedio de la cantidad de carga que depositan los fotones en el detector al llegar a él.  
-    
-![Esquematico Geiger-Muller_Identificado](https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/Esquematico%20Geiger-Muller_Identificado.png)
+
+<img src="https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/Esquematico%20Geiger-Muller_Identificado.png" alt= "Esquematico Geiger-Muller_Identificado">
     
    De este sistema se tomarán dos señales
     
    **1) Digital** Pulsos cuadrados de -12V de amplitud y duración 12us
-    
-![Punto A](https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/Punto%20A.jpg) 
+<img src="https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/Punto%20A.jpg" alt= "Punto A" height="350" width="400">
     
    Esta señal es empleada para contar la cantidad de fotones gamma que el detector registra. Como esta señal no es adecuada para entrar al micro, con un comparador [LM311][LM311] y seguido de un negador [7404][7404] se generaron pulsos de amplitud 5V con la misma duración que los pulsos originales y nuevamente se añade al diseño el divisor de voltaje 3/5 para limitar el voltaje de entrada al micro. El circuito utilizado es el que sigue a continuación. 
 
-![esquematico_GM_pulsos](https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/GM_pulso_cuadrado_comparador_esquematico.png)
+
+<img src="https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/GM_pulso_cuadrado_comparador_esquematico.png" alt= "esquematico_GM_pulsos" height="350" width="400">
+
     
    **2) Analógica**, lectura de voltaje en el galvanómetro, esta señal es proporcional a los niveles de tasa de dosis que se registran en el equipo. Su amplitud está entre 200mV (sin fuente radiactiva) y 2.5V (con fuente radiactiva a la mínima distancia, 1cm).
 
-![Vgalvanometro](https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/Vgalvanometro_recortada.jpg)
+<img src="https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/Vgalvanometro_recortada.jpg" alt= "Vgalvanometro" height="350" width="400">
 
    Para poder enviar esta señal al microcontrolador fue necesario el mismo tratamiento de la señal que se le hace a la señal proveniente de sesor de proximidad, Buffer+divisor de voltaje.
 
