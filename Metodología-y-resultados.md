@@ -22,4 +22,9 @@ Se observa que el fenómeno se corresponde con un decaimiento de 1/x^2 con un r^
 
 De la gráfica anterior también puede comentarse que efectivamente el punto discordante en la gráfica anterior se debe al tiempo de respuesta del detector ya que en la gráfica de Vg vs d vuelve a haber un punto que no corresponde al comportamiento del resto. 
 
+Conocido que para la geometría de este experimento la intensidad cumple con la ley de inversos cuadrados, la tasa de dosis para las distintas distancias se calcula como dD/dt= AG/d^2 (A es la actividad de la muestra y G es una constante que depende de la fuente radiactiva) y se conoce la correspondencia entre Vg y la dD/dt indicada asi como la correspondencia entre cps y dD/dt. 
+
+<img src="https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/CVvsDo.png" alt="cps y Vg vs d" height="400" width = "600">
+
+
 
