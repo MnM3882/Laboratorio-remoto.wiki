@@ -1,0 +1,2 @@
+Para poder controlar las funciones del experimento, mover detector, seleccionar obstáculo, digitalización de señales, almacenamiento de datos fue necesaria la elaboración de un código que permitiera llevan a cabo todos los procesos. A continuación se muestra el diagrama de floju del código implementado.
+<img src="https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/Flujograma.png"  alt= "Flujograma" height="800" width = "500"> 
