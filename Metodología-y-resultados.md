@@ -26,5 +26,6 @@ Conocido que para la geometría de este experimento la intensidad cumple con la 
 
 <img src="https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/CVvsDo.png" alt="cps y Vg vs d" height="400" width = "800">
 
+Los resultados del segundo experimento no pudieron obtenerse ya que la actividad de la fuente utilizada no permitió que al interponer un blindaje entre la muestra y el detector se pudiese distinguir entre los niveles de radiactividad del fondo y la muestra. Los procedimientos de medida se realizarán posteriormente con una fuente de mayor actividad.
 
 
