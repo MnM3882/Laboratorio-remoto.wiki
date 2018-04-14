@@ -4,7 +4,7 @@ Luego fue necesaria la interpretación de esas señales, que significado tenía 
 
 <img src="https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/sharp-VvsD.png" alt="sharp_curva_caracteristica" height="400" width = "600"> 
 
-A esta curva se le ajusta bastante bien una exponencial con un R^2=0.9985, estos datos fueron utilizados para calibrar al sensor Sharp para que al alcanzar cierto voltaje el microcontrolador detuviera el movimiento del motor que desplazaba al detector en el riel. 
+A esta curva se le ajusta bastante bien una exponencial con un r^2=0.9985, estos datos fueron utilizados para calibrar al sensor Sharp para que al alcanzar cierto voltaje el microcontrolador detuviera el movimiento del motor que desplazaba al detector en el riel. 
 
 La siguiente calibración necesaria fue la cantidad de cuentas por segundo (cps) registradas en función del voltaje en el galvanómetro (Vg). La tasa de dosis equivalente es una medida de la cantidad de radiación ionizante recibida por un material y más específicamente por un tejido o un ser vivo por unidad de tiempo, sus unidades son Joul/Kg.s, como cada fotón es una unidad de energía, la cantidad de fotones que llegan por segundo es una medida de la cantidad de energía recibida por segundo y es preciso saber que relación guardan las cps y el Vg a diferentes distancias entre el detector y la muestra (d). Cada medida se realizó durante 5 minutos para obtener una mejor estadistica, menor dispersión entorno a la media. 
 
