@@ -59,9 +59,15 @@ case MEDIR:
 El puerto analógico utilizado es el puerto 1, aunque es indiferente su elección.
 
 ## ENVIAR
- En este estado de arma la trama de datos que se va a enviar a la computadora. La lectura del ADC ocupa 10 bits (de 0 a 1023), es decir, con dos bytes basta para enviar la información completa y quedan 6 bits para agregar la lectura de los sensores digitales y un par de bits de control y revisión de errores.
+ En este estado de arma la trama de datos que se va a enviar a la computadora y se apagan los motores.
+
+ La lectura del ADC ocupa 10 bits (de 0 a 1023), es decir, dos bytes bastan para enviar la información completa y quedan 6 bits para agregar la lectura de los sensores digitales y un par de bits de control y revisión de errores.
 
  La trama de organiza de la siguiente forma:
+
+ - En el primer elemento del arreglo dTrama ( dTrama[0], 1 Byte) inicia con el bit más significativo HIGH, seguido de dos bits LOW, los siguientes dos bit están destinados para lectura de los sensores digitales de final de carrera (d2 optoacoplador y d3 switch) y los últimos 3 bits corresponden a los 3 bits más significativos de la lectura del ADC (iADC.u8[1]).
+
+ - En dTrama[1] se almacenan los 7 bits restantes de la lectura del ADC (iADC.u8[0]), el primer bit de este byte inicia en HIGH. 
 
 ```C
 case ENVIAR:
