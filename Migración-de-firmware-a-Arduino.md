@@ -26,6 +26,22 @@ case ESPERAR:
 ## MEDIR
  En este estado de realiza la lectura del ADC, a este puerto solo está conectado el galvanómetro del Geiger-Müller (GM). Además se realiza la lectura de lo enviado desde la computadora, la variable "modo", en los últimos tre bits de esta variable se almacena el estado que sigue a continuación en la máquina de estados (cambiar de obstáculo, cambiar distancia GM- muestra o enviar a la computadora la cantidad de pulsos registrados hasta el momento)
 
+ Lo leído del ADC se guarda en una variable de tipo UNION, esta variable puede ser tratada de dos formas:
+  -Como un entero (2 Bytes)
+  -Como un arreglo de dimensión dos (2 Bytes)
+
+```c
+typedef union{
+unsigned char u8[2];  // char 1 Byte
+unsigned int u16;     // int 2 Bytes
+}AMPLITUD;
+.
+.
+.
+volatile AMPLITUD iADC1;
+```
+   iADC.u8[1] almacena el byte mas significativo de la lectura del ADC y iADC.u8[2] el menos significativo
+
 ```c
 case MEDIR:
       iADC1.u16 = analogRead(ADC1);               // Lectura de ADC
@@ -41,6 +57,9 @@ case MEDIR:
 El puerto analógico utilizado es el puerto 1, aunque es indiferente su elección.
 
 ## ENVIAR
+ En este estado de arma la trama de datos que se va a enviar a la computadora. La lectura del ADC ocupa 10 bits (de 0 a 1023), es decir, con dos bytes basta para enviar la información completa y quedan 6 bits para agregar la lectura de los sensores digitales y un par de bits de control y revisión de errores.
+
+ La trama de organiza de la siguiente forma:
 
 ```C
 case ENVIAR:
