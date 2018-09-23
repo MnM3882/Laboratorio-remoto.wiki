@@ -28,9 +28,9 @@ case ESPERAR:
 
  Lo leído del ADC se guarda en una variable de tipo UNION, esta variable puede ser tratada de dos formas:
 
-  -Como un entero (2 Bytes)
+  - Como un entero (2 Bytes)
 
-  -Como un arreglo de dimensión dos (2 Bytes)
+  - Como un arreglo de dimensión dos (2 Bytes)
 
 ```c
 typedef union{
@@ -113,4 +113,20 @@ case ENVIAR:
       }
       estado=ESPERAR;
     break;
+```
+
+## MOVER_ZAHLROHR_POR_PASOS
+
+ En este estado se mueve el detector GM hacia adelante y/o hacia atrás dependiendo de la distancia estipulada por el usuario. El usuario tiene una lista determinada de posibles distancias, cada una de ellas corresponde a una serie de pasos que debe girar el motor hasta alcanzarla. Es por esto que se tiene un arreglo con la cantidad de pasos a dar antes de lograr la distancia deseada y un contador de los pasos que ha dado el motor.
+
+```c
+unsigned int distpasos[17] = {0, 39, 78, 117, 156, 195, 234, 273, 312, 351, 390, 429, 468, 507, 546, 585, 624};
+```
+ Entonces, si el motor avanza hacia atrás se pregunta si ya se han dado los pasos necesarios y si aun no se ha llegado al final del carril, esto de hace como medida de seguridad para que el motor no siga girando si ha llegado al borde:
+```c
+if( (pasos) < distpasos[modo >> 4] && digitalRead(eMecanico))
+```
+ Si el motor gira hacia adelante se procede de la misma forma:
+```c
+else if( (pasos) > distpasos[modo >> 4] && digitalRead(eOptico))
 ```
