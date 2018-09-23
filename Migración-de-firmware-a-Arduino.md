@@ -130,3 +130,6 @@ if( (pasos) < distpasos[modo >> 4] && digitalRead(eMecanico))
 ```c
 else if( (pasos) > distpasos[modo >> 4] && digitalRead(eOptico))
 ```
+## MOVER_OBSTACULO
+
+ 
