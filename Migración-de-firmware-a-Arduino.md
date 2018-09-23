@@ -27,7 +27,9 @@ case ESPERAR:
  En este estado de realiza la lectura del ADC, a este puerto solo está conectado el galvanómetro del Geiger-Müller (GM). Además se realiza la lectura de lo enviado desde la computadora, la variable "modo", en los últimos tre bits de esta variable se almacena el estado que sigue a continuación en la máquina de estados (cambiar de obstáculo, cambiar distancia GM- muestra o enviar a la computadora la cantidad de pulsos registrados hasta el momento)
 
  Lo leído del ADC se guarda en una variable de tipo UNION, esta variable puede ser tratada de dos formas:
+
   -Como un entero (2 Bytes)
+
   -Como un arreglo de dimensión dos (2 Bytes)
 
 ```c
