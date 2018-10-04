@@ -117,7 +117,7 @@ case ENVIAR:
 
 ## MOVER_ZAHLROHR_POR_PASOS
 
- En este estado se mueve el detector GM hacia adelante y/o hacia atrás dependiendo de la distancia estipulada por el usuario. El usuario tiene una lista determinada de posibles distancias, cada una de ellas corresponde a una serie de pasos que debe girar el motor hasta alcanzarla. Es por esto que se tiene un arreglo con la cantidad de pasos a dar antes de lograr la distancia deseada y un contador de los pasos que ha dado el motor.
+ En este estado se mueve el detector GM hacia adelante o hacia atrás dependiendo de la distancia estipulada por el usuario. El usuario tiene una lista determinada de posibles distancias, cada una de ellas corresponde a una serie de pasos que debe girar el motor hasta alcanzarla. Es por esto que se tiene un arreglo con la cantidad de pasos a dar antes de lograr la distancia deseada y un contador de los pasos que ha dado el motor.
 
 ```c
 unsigned int distpasos[17] = {0, 39, 78, 117, 156, 195, 234, 273, 312, 351, 390, 429, 468, 507, 546, 585, 624};
@@ -130,6 +130,29 @@ if( (pasos) < distpasos[modo >> 4] && digitalRead(eMecanico))
 ```c
 else if( (pasos) > distpasos[modo >> 4] && digitalRead(eOptico))
 ```
+La variable _modo_ almacena en sus 4 primeros bits la posicion deseada del arreglo _distpasos[]_ 
+
+El control de velocidad de motor se realiza con un contador _i_. Cada vez que ocurre la interrupción temporal y la maquina de estado sigue en el estado descrito en esta sección, se pregunta si ya han pasado 50ms, de no ser así el contador se incrementa en uno y el estado continua siendo el mismo, hasta que el valor de _i_no sea 50 el motor no avanza.
+
+``
+if(i==0)
+{
+.
+.
+.
+Avanzar hacia adelante o hacia atrás
+.
+.
+.
+}
+
+i = (i+1)%50;
+
+``c
 ## MOVER_OBSTACULO
+
+
+
+
 
  
