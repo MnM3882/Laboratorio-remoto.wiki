@@ -155,7 +155,10 @@ La llegar a este estado se define el obstáculo que se va a interponer entre la 
 
 ![Noria de frente](https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/Exp5.jpg)
 
-Como se observa en la imagen, la noria tiene un corte en forma triangular y pequeños agujeros (uno por cada obstáculo) en los bordes. Además, la noria se interpone entre un láser y un foto transistor dejando pasar luz cuando aparecen las discontinuidades de la lámina. Cuando el fototransistor se ilumina por primera vez se activa una interrupción y se comienza a contar los pasos que da el motor mientras el fototransistor está iluminado, si los pasos son más de 6 entonces se está atravesando la sección triangular de la lámina y a partir de allí se reinicia el contador de pasos para llegar al obstáculo deseado.
+Como se observa en la imagen, la noria tiene un corte en forma triangular y pequeños agujeros (uno por cada obstáculo) en los bordes. Además, la noria se interpone entre un láser y un foto transistor dejando pasar luz cuando aparecen las discontinuidades de la lámina. Cuando el fototransistor se ilumina por primera vez se activa una interrupción y se comienza a contar los pasos que da el motor mientras el fototransistor está iluminado, si los pasos son más de 6 entonces se está atravesando la sección triangular de la lámina, entonces se reinicia el contador de pasos y se inicia el conteo de pasos para llegar al obstáculo deseado.
+
+
+
 
 
 
