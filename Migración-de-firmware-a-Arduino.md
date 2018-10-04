@@ -134,7 +134,7 @@ La variable _modo_ almacena en sus 4 primeros bits la posicion deseada del arreg
 
 El control de velocidad de motor se realiza con un contador _i_. Cada vez que ocurre la interrupción temporal y la maquina de estado sigue en el estado descrito en esta sección, se pregunta si ya han pasado 50ms, de no ser así el contador se incrementa en uno y el estado continua siendo el mismo, hasta que el valor de _i_no sea 50 el motor no avanza.
 
-``
+```c
 if(i==0)
 {
 .
@@ -148,7 +148,7 @@ Avanzar hacia adelante o hacia atrás
 
 i = (i+1)%50;
 
-``c
+```
 ## MOVER_OBSTACULO
 
 
