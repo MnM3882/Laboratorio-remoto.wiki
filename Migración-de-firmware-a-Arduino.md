@@ -160,8 +160,43 @@ Como se observa en la imagen, la noria tiene un corte en forma triangular y pequ
 
 El control de velocidad de realiza igual que en el caso del desplaza miento del detector acercándose o alejándose de la muestra, se da un paso cada 70ms en función del  contador **_i_**
 
+```c
 
+unsigned int obs_arr[9] = {13, 37, 61, 87, 111, 136, 161, 187, 4095};
+.
+.
+.
+      if(obsid != obs_arr[modo >> 4])
+        // Si aun no se han dado los pasos necesarios para llegar al obstaculo deseado
+      {
+                
+        if(i==0)
+        { 
+          if(!digitalRead(Noria))
+          {
+            light++;
+          }
+{. . .
+          Movimiento de motores
+. . .}
 
+        obsid++;
+      
+        if(light > 6)
+        {
+          obsid = 0;
+        }
+      }     
+      i = (i+1)%70;
+
+      else
+      {
+      modo = ENVIAR;
+      }
+                    
+      estado = ESPERAR;
+
+```
 
 
 
