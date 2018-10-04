@@ -123,6 +123,7 @@ case ENVIAR:
 unsigned int distpasos[17] = {0, 39, 78, 117, 156, 195, 234, 273, 312, 351, 390, 429, 468, 507, 546, 585, 624};
 ```
  Entonces, si el motor avanza hacia atrás se pregunta si ya se han dado los pasos necesarios y si aun no se ha llegado al final del carril, esto de hace como medida de seguridad para que el motor no siga girando si ha llegado al borde:
+
 ```c
 if( (pasos) < distpasos[modo >> 4] && digitalRead(eMecanico))
 ```
@@ -130,9 +131,9 @@ if( (pasos) < distpasos[modo >> 4] && digitalRead(eMecanico))
 ```c
 else if( (pasos) > distpasos[modo >> 4] && digitalRead(eOptico))
 ```
-La variable _modo_ almacena en sus 4 primeros bits la posicion deseada del arreglo _distpasos[]_ 
+La variable **_modo_** almacena en sus 4 primeros bits la posicion deseada del arreglo **_distpasos[]_ **
 
-El control de velocidad de motor se realiza con un contador _i_. Cada vez que ocurre la interrupción temporal y la maquina de estado sigue en el estado descrito en esta sección, se pregunta si ya han pasado 50ms, de no ser así el contador se incrementa en uno y el estado continua siendo el mismo, hasta que el valor de _i_no sea 50 el motor no avanza.
+El control de velocidad de motor se realiza con un contador **_i_**. Cada vez que ocurre la interrupción temporal y la maquina de estado sigue en el estado descrito en esta sección, se pregunta si ya han pasado 50ms, de no ser así el contador se incrementa en uno y el estado continua siendo el mismo, hasta que el valor de **_i_** no sea 50 el motor no avanza.
 
 ```c
 if(i==0)
@@ -157,7 +158,7 @@ La llegar a este estado se define el obstáculo que se va a interponer entre la 
 
 Como se observa en la imagen, la noria tiene un corte en forma triangular y pequeños agujeros (uno por cada obstáculo) en los bordes. Además, la noria se interpone entre un láser y un foto transistor dejando pasar luz cuando aparecen las discontinuidades de la lámina. Cuando el fototransistor se ilumina por primera vez se activa una interrupción y se comienza a contar los pasos que da el motor mientras el fototransistor está iluminado, si los pasos son más de 6 entonces se está atravesando la sección triangular de la lámina, entonces se reinicia el contador de pasos y se inicia el conteo de pasos para llegar al obstáculo deseado.
 
-
+El control de velocidad de realiza igual que en el caso del desplaza miento del detector acercándose o alejándose de la muestra, se da un paso cada 70ms en función del  contador **_i_**
 
 
 
