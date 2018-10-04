@@ -12,7 +12,7 @@ En esta tarjeta está instalado el Microcontrolador de *freescale* MC9S08QE128CL
 ### Sensores utilizados
  - _**Sensor de proximidad. Sharp GP2Y0A21YK [DataSheet][Sharp]**_
 
-<img src="https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/Sharp.png"  alt= "imagen del sharp" height="200" width = "200"> 
+<img src="https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/Sharp.png"  alt= "imagen del sharp" height="200" width = "250"> 
     
    Utilizado para determinar la distancia entre la muestra y el detector, su salida es analógica. A continuación se muestra la curva característica del sensor a partir de 9cm de separación entre el sensor y un trozo de papel blanco solidario al detector:
 
