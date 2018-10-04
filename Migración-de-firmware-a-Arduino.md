@@ -151,6 +151,12 @@ i = (i+1)%50;
 ```
 ## MOVER_OBSTACULO
 
+La llegar a este estado se define el obstáculo que se va a interponer entre la muestra y el detector. Al igual que en el caso del estado anterior, se tiene un arreglo de la cantidad de pasos que debe dar el motor para que se tenga el obstáculo deseado. Sin embargo, la posición inicial se define de otra forma en vista de que en este caso no se cuenta con un límite o final de carrera.
+
+![Noria de frente](https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/Exp5.jpg)
+
+Como se observa en la imagen, la noria tiene un corte en forma triangular y pequeños agujeros (uno por cada obstáculo) en los bordes. Además, la noria se interpone entre un láser y un foto transistor dejando pasar luz cuando aparecen las discontinuidades de la lámina. Cuando el fototransistor se ilumina por primera vez se activa una interrupción y se comienza a contar los pasos que da el motor mientras el fototransistor está iluminado, si los pasos son más de 6 entonces se está atravesando la sección triangular de la lámina y a partir de allí se reinicia el contador de pasos para llegar al obstáculo deseado.
+
 
 
 
