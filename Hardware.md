@@ -111,6 +111,8 @@ Verde		-> 3
 Blanco		-> Vcc
 
 Verde/blanco	-> 1
+<img src="https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/Fotos%20baquelita/Conexion%20motor%20noria.jpg
+" alt= "conexion motor noria" height="500" width="300">
 
 **_Motor riel_**
 
@@ -125,6 +127,9 @@ Rojo (Rosa)		->4
 Blanco (Azul)		->Vcc
 
 Azul (Naranja)		->1
+
+<img src="https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/Fotos%20baquelita/Conexion%20motor%20riel.jpg" alt= "conexion motor riel" height="500" width="300">
+
  
 En las fotos presentadas en [Fotos protoboard] el motor conectado al riel tiene un empalme de cables para hacer posible la conexión al protoboard, los colores de estos cables difieren a los del motor por lo que se escribe entre paréntesis el color de los cables que se ven en el protoboard. 
 
