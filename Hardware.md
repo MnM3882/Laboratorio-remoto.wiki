@@ -124,7 +124,7 @@ Rojo (Rosa)		->4
 
 Blanco (Azul)		->Vcc
 
-Azul-naranja		->1
+Azul (Naranja)		->1
  
 En las fotos presentadas en [Fotos protoboard] el motor conectado al riel tiene un empalme de cables para hacer posible la conexión al protoboard, los colores de estos cables difieren a los del motor por lo que se escribe entre paréntesis el color de los cables que se ven en el protoboard. 
 
