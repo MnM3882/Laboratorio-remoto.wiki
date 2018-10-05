@@ -95,6 +95,24 @@ En esta tarjeta está instalado el Microcontrolador de *freescale* MC9S08QE128CL
 En la siguiente imagen que especifican los puertos del DEMOQE utilizados y de donde proviene la señal. 
 
 <img src="https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/DEMOQE_pines.png" alt= "DEMOpines" height="500" width="300">
+
+La secuencia de los motores es la siguiente:
+
+_**Motor noria**_
+Rojo		-> 2
+Negro		-> Vcc
+Rojo/Blanco	-> 4
+Verde		-> 3
+Blanco		-> Vcc
+Verde/blanco	-> 1
+
+**_Motor riel_**
+Verde-Blanco		->3
+Negro-Marron		-> Vcc
+Amarillo-Amarillo	->2
+Rojo-rosa		->4
+Blanco-azul		->Vcc
+Azul-naranja		->1
  
 
 [ULN2064]:http://www.st.com/content/ccc/resource/technical/document/datasheet/07/e7/0f/b6/ef/2d/41/88/CD00000177.pdf/files/CD00000177.pdf/jcr:content/translations/en.CD00000177.pdf
