@@ -99,19 +99,31 @@ En la siguiente imagen que especifican los puertos del DEMOQE utilizados y de do
 La secuencia de los motores es la siguiente:
 
 _**Motor noria**_
+
 Rojo		-> 2
+
 Negro		-> Vcc
+
 Rojo/Blanco	-> 4
+
 Verde		-> 3
+
 Blanco		-> Vcc
+
 Verde/blanco	-> 1
 
 **_Motor riel_**
+
 Verde-Blanco		->3
+
 Negro-Marron		-> Vcc
+
 Amarillo-Amarillo	->2
+
 Rojo-rosa		->4
+
 Blanco-azul		->Vcc
+
 Azul-naranja		->1
  
 
