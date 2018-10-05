@@ -111,7 +111,10 @@ Verde		-> 3
 Blanco		-> Vcc
 
 Verde/blanco	-> 1
+
 <img src="https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/Fotos%20baquelita/Conexion%20motor%20noria.jpg" alt= "conexion motor noria" height="500" width="700">
+
+En esta imagen hay un error pues el conector está corrido un pin del protoboard a la izquierda, seguir lo indicado en la tabla anterior.
 
 **_Motor riel_**
 
