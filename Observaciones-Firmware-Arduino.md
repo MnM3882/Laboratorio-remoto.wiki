@@ -13,6 +13,6 @@ En este apartado se presentan los errores que arroja la implementación del Firm
   *   
 
 
-[código]:(https://github.com/MnM3882/Laboratorio-remoto/blob/master/Firmware/Arduino/demoscope3.py)
-[interfaz de usuario]:(https://github.com/MnM3882/Laboratorio-remoto/blob/master/Firmware/Arduino/Lab_remoto.py)
-[Lab_remoto.ino]:(https://github.com/MnM3882/Laboratorio-remoto/blob/master/Firmware/Arduino/Lab_remoto.ino)
+[código]:https://github.com/MnM3882/Laboratorio-remoto/blob/master/Firmware/Arduino/demoscope3.py
+[interfaz de usuario]:https://github.com/MnM3882/Laboratorio-remoto/blob/master/Firmware/Arduino/Lab_remoto.py
+[Lab_remoto.ino]:https://github.com/MnM3882/Laboratorio-remoto/blob/master/Firmware/Arduino/Lab_remoto.ino
