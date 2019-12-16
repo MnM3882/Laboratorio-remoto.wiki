@@ -35,7 +35,7 @@ En esta tarjeta está instalado el Microcontrolador de *freescale* MC9S08QE128CL
     
    De este sistema se tomarán dos señales
     
-   **1) Digital** Pulsos cuadrados de -12V de amplitud y duración 12us
+   **1) Digital** Pulsos cuadrados de -12V de amplitud y duración 120us
 
 
 <img src="https://github.com/MnM3882/Laboratorio-remoto/blob/master/Wiki/imagenes_wiki/Punto%20A.jpg" alt= "Punto A" height="350" width="400">
